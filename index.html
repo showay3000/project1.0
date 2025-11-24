@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LibraryHub - Digital Library Management System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="library-container">
+        <!-- Header Navigation -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                    </svg>
+                    <h1>LibraryHub</h1>
+                </div>
+                <nav class="nav-menu">
+                    <button class="nav-btn active" data-view="catalog">Catalog</button>
+                    <button class="nav-btn" data-view="my-books">My Books</button>
+                    <button class="nav-btn" data-view="add-book">Catalog Item</button>
+                    <button class="nav-btn" data-view="dashboard">Dashboard</button>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Search Bar -->
+        <div class="search-section">
+            <div class="search-container">
+                <input type="text" id="searchInput" class="search-input" placeholder="Search books, authors, ISBN...">
+                <button class="search-btn" id="searchBtn">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.35-4.35"></path>
+                    </svg>
+                </button>
+            </div>
+            <div class="filter-tags">
+                <button class="filter-tag active" data-filter="all">All</button>
+                <button class="filter-tag" data-filter="books">Books</button>
+                <button class="filter-tag" data-filter="journals">Journals</button>
+                <button class="filter-tag" data-filter="manuscripts">Manuscripts</button>
+                <button class="filter-tag" data-filter="periodicals">Periodicals</button>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Catalog View -->
+            <section id="catalog" class="view active">
+                <div class="section-header">
+                    <h2>Library Catalog</h2>
+                    <p class="subtitle">Search and browse available materials</p>
+                </div>
+                <div class="catalog-controls">
+                    <p id="resultsCount" class="results-count"></p>
+                </div>
+                <div id="catalogGrid" class="catalog-grid">
+                    <div class="loading-state">
+                        <div class="spinner"></div>
+                        <p>Loading library items...</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- My Books View -->
+            <section id="my-books" class="view">
+                <div class="section-header">
+                    <h2>My Borrowed Items</h2>
+                    <p class="subtitle">Track your borrowed materials</p>
+                </div>
+                <div id="myBooksContainer" class="my-books-container">
+                    <div class="empty-state">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                        </svg>
+                        <p>No borrowed items yet</p>
+                        <a href="#catalog" class="secondary-btn">Browse Catalog</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Add Item View -->
+            <section id="add-book" class="view">
+                <div class="section-header">
+                    <h2>Catalog New Material</h2>
+                    <p class="subtitle">Add books, journals, manuscripts, or periodicals</p>
+                </div>
+                <form id="addItemForm" class="add-item-form">
+                    <div class="form-group">
+                        <label for="itemTitle">Title *</label>
+                        <input type="text" id="itemTitle" required placeholder="Enter title">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="itemAuthor">Author/Creator *</label>
+                            <input type="text" id="itemAuthor" required placeholder="Enter author name">
+                        </div>
+                        <div class="form-group">
+                            <label for="itemISBN">ISBN</label>
+                            <input type="text" id="itemISBN" placeholder="ISBN-13">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="itemType">Material Type *</label>
+                            <select id="itemType" required>
+                                <option value="">Select type</option>
+                                <option value="books">Book</option>
+                                <option value="journals">Journal</option>
+                                <option value="manuscripts">Manuscript</option>
+                                <option value="periodicals">Periodical</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="itemYear">Publication Year</label>
+                            <input type="number" id="itemYear" placeholder="YYYY" min="1000" max="2100">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="itemDescription">Description</label>
+                        <textarea id="itemDescription" rows="4" placeholder="Add details about this material..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="itemQuantity">Quantity Available</label>
+                        <input type="number" id="itemQuantity" min="1" value="1">
+                    </div>
+                    <button type="submit" class="primary-btn">Add to Catalog</button>
+                </form>
+            </section>
+
+            <!-- Dashboard View -->
+            <section id="dashboard" class="view">
+                <div class="section-header">
+                    <h2>Library Dashboard</h2>
+                    <p class="subtitle">Library statistics and overview</p>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span class="stat-icon">📚</span>
+                            <span class="stat-label">Total Items</span>
+                        </div>
+                        <p class="stat-value" id="statTotal">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span class="stat-icon">📖</span>
+                            <span class="stat-label">Books</span>
+                        </div>
+                        <p class="stat-value" id="statBooks">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span class="stat-icon">📋</span>
+                            <span class="stat-label">Journals</span>
+                        </div>
+                        <p class="stat-value" id="statJournals">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span class="stat-icon">✋</span>
+                            <span class="stat-label">Borrowed</span>
+                        </div>
+                        <p class="stat-value" id="statBorrowed">0</p>
+                    </div>
+                </div>
+                <div class="activity-section">
+                    <h3>Recent Activity</h3>
+                    <div id="activityFeed" class="activity-feed">
+                        <p class="empty-activity">No recent activity</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Book Detail Modal -->
+    <div id="bookModal" class="modal" role="dialog" aria-modal="true">
+        <div class="modal-overlay" id="modalOverlay"></div>
+        <div class="modal-content">
+            <button class="modal-close" aria-label="Close modal">&times;</button>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
